@@ -1,0 +1,93 @@
+;;;
+;;; hipsmonitor
+;;;
+;;;
+;;; 
+;;;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = "ActivityMonitor"                         ;This is determined by the work this filter driver does
+ClassGuid   = {b86dff51-a31e-4bac-b3cf-e8cfe75c9fc2}    ;This value is determined by the Class
+Provider    = %Fortift%
+DriverVer   = 10/09/2001,1.0.0.0
+
+
+[DestinationDirs]
+DefaultDestDir            	= 12
+hipsmonitor.DriverFiles     = 12            ;%windir%\system32\drivers
+hipsmonitor.UserFiles       = 10,FltMgr     ;%windir%\FltMgr
+
+;;
+;; Default install sections
+;;
+
+[DefaultInstall]
+OptionDesc          = %ServiceDescription%
+CopyFiles           = hipsmonitor.DriverFiles
+
+[DefaultInstall.Services]
+AddService          = %ServiceName%,,hipsmonitor.Service
+
+;;
+;; Default uninstall sections
+;;
+
+[DefaultUninstall]
+DelFiles            = hipsmonitor.DriverFiles
+
+
+
+[DefaultUninstall.Services]
+DelService = hipsmonitor,0x200      ;Ensure service is stopped before deleting
+
+;
+; Services Section
+;
+
+[hipsmonitor.Service]
+DisplayName      = %ServiceName%
+Description      = %ServiceDescription%
+ServiceBinary    = %12%\%DriverName%.sys        ;%windir%\system32\drivers\
+Dependencies     = "FltMgr"
+ServiceType      = 2                            ;SERVICE_FILE_SYSTEM_DRIVER
+StartType        = 3                            ;SERVICE_DEMAND_START
+ErrorControl     = 1                            ;SERVICE_ERROR_NORMAL
+LoadOrderGroup   = "FSFilter Content Screener"
+AddReg           = hipsmonitor.AddRegistry
+
+;
+; Registry Modifications
+;
+
+[hipsmonitor.AddRegistry]
+HKR,"Instances","DefaultInstance",0x00000000,%DefaultInstance%
+HKR,"Instances\"%Instance1.Name%,"Altitude",0x00000000,%Instance1.Altitude%
+HKR,"Instances\"%Instance1.Name%,"Flags",0x00010001,%Instance1.Flags%
+
+;
+; Copy Files
+;
+
+[hipsmonitor.DriverFiles]
+hipsmonitor.sys
+
+
+;;
+;; String Section
+;;
+
+[Strings]
+Fortift                 = "SysReveal Inc"
+ServiceDescription      = "hipsmonitor mini-filter driver"
+ServiceName             = "hipsmonitor"
+DriverName				= "hipsmonitor"
+Instance1.Altitude 		= "324900"
+
+
+;Instances specific information.
+DefaultInstance         = "hipsmonitor Instance"
+Instance1.Name          = "hipsmonitor Instance"
+Instance1.Altitude      = "hipsmonitor"
+Instance1.Flags         = 0x0          ; Allow all attachments
+

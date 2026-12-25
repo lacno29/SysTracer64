@@ -1,0 +1,76 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_MAINICON    ICON   "SysTracer.ico"
+IDB_TOOLBAR310  BITMAP "res\\bmp_310.bmp"
+IDB_CATICONS326 BITMAP "res\\bmp_326.bmp"
+
+330 RCDATA "report.html"
+// 328 RCDATA "KmNife64.sys" // Legacy 32-bit driver resource, not used in SysTracer64 native user-mode build
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Start...",                   ID_TRACER_START
+        MENUITEM "S&top\tCtrl+P",               ID_TRACER_STOP
+        MENUITEM "View Report",                 ID_VIEW_REPORT
+        MENUITEM SEPARATOR
+        MENUITEM "Open &Log Directory",         ID_FILE_OPEN_LOGDIR
+        MENUITEM "&Save Behavior Log As...",    ID_FILE_SAVE_LOG
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File",                 0xE110, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                       ID_APP_EXIT
+    END
+    POPUP "&Options"
+    BEGIN
+        MENUITEM "&Settings",                   ID_VIEW_SETTINGS
+    END
+    POPUP "&View"
+    BEGIN
+        POPUP "&Toolbars and Docking Windows"
+        BEGIN
+            MENUITEM "&Category",               ID_VIEW_CATPANE, CHECKED
+            MENUITEM "&Output",                 ID_VIEW_OUTPANE, CHECKED
+        END
+        MENUITEM "&Status Bar",                 ID_VIEW_STATUSBAR, CHECKED
+        MENUITEM "&Autoscroll",                 ID_VIEW_AUTOSCROLL, CHECKED
+        MENUITEM SEPARATOR
+        MENUITEM "Topmost",                     ID_VIEW_TOPMOST
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "Command Line &Usage...",      ID_HELP_USAGE
+        MENUITEM "&About SysTracer...",         ID_HELP_ABOUT
+    END
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,11
+ PRODUCTVERSION 1,0,0,11
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "SysReveal Inc."
+            VALUE "FileDescription", "SysTracer (Native 64-bit Edition)"
+            VALUE "FileVersion", "1.0.0.11 (x64)"
+            VALUE "InternalName", "SysTracer64.exe"
+            VALUE "LegalCopyright", "(C) SysReveal Inc. All rights reserved."
+            VALUE "OriginalFilename", "SysTracer64.exe"
+            VALUE "ProductName", "SysTracer"
+            VALUE "ProductVersion", "1.0.0.Build 11 (x64)"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
